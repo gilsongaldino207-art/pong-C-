@@ -241,3 +241,22 @@ void xywindow(int x1, int y1, int x2, int y2, int border) {
 
     wrefresh(my_screen);
 }
+
+void ativar_controles(void) {
+    noecho();
+    curs_set(0);
+    keypad(my_screen, TRUE);
+    nodelay(my_screen, TRUE);
+}
+
+int ler_tecla(void) {
+    return wgetch(my_screen);
+}
+
+/* minimo e maximo delimitam a linha do topo da raquete. */
+int mover_raquete(int topo, int passo, int minimo, int maximo) {
+    topo += passo;
+    if (topo < minimo) return minimo;
+    if (topo > maximo) return maximo;
+    return topo;
+}
