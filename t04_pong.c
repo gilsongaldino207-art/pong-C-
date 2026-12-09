@@ -1,124 +1,93 @@
 #include "bibtela.h"
-#include <stdio.h>
-#include <stdlib.h>
-#include <time.h>
-#include <unistd.h>
-#include <locale.h>
 
-#define LINHAS 24
-#define COLUNAS 80
-#define TAM_RAQUETE 4
+#define LINHAS 20
+#define COLUNAS 60
+#define TAM 4
+#define ESQUERDA 3
+#define DIREITA (COLUNAS - 4)
+#define TOPO 2
+#define FUNDO (LINHAS - 2)
+
+static void desenhar(int esquerda, int direita, int linha, int coluna,
+                     int pontos1, int pontos2) {
+    clear_screen();
+    xywindow(0, 0, LINHAS - 1, COLUNAS - 1, 2);
+    xyprintint(1, 2, "P1: %d", pontos1);
+    xyprintint(1, 10, "P2: %d", pontos2);
+    xyprint(1, 19, "WASD | Setas | R: reiniciar | Q: sair");
+    xyvline(ESQUERDA, esquerda, esquerda + TAM - 1, "|");
+    xyvline(DIREITA, direita, direita + TAM - 1, "|");
+    xyprintch(linha, coluna, 'O');
+}
+
+/* Retorna 1 para jogar novamente ou 0 para sair. */
+static int jogar(void) {
+    int esquerda = LINHAS / 2 - TAM / 2, direita = esquerda;
+    int linha = LINHAS / 2, coluna = COLUNAS / 2;
+    int vertical = 1, horizontal = 1;
+    int pontos1 = 0, pontos2 = 0, tecla;
+
+    for (;;) {
+        desenhar(esquerda, direita, linha, coluna, pontos1, pontos2);
+        if (pontos1 == 5 || pontos2 == 5)
+            xyprint(10, 8, pontos1 == 5 ? "P1 venceu! R: nova partida | Q: sair"
+                                        : "P2 venceu! R: nova partida | Q: sair");
+        napms(65);
+        while ((tecla = ler_tecla()) != ERR) {
+            switch (tecla) {
+                case 'q': case 'Q': return 0;
+                case 'r': case 'R': return 1;
+                case 'w': case 'a':
+                    esquerda = mover_raquete(esquerda, -1, TOPO, FUNDO - TAM + 1);
+                    break;
+                case 's': case 'd':
+                    esquerda = mover_raquete(esquerda, 1, TOPO, FUNDO - TAM + 1);
+                    break;
+                case KEY_UP: case KEY_LEFT:
+                    direita = mover_raquete(direita, -1, TOPO, FUNDO - TAM + 1);
+                    break;
+                case KEY_DOWN: case KEY_RIGHT:
+                    direita = mover_raquete(direita, 1, TOPO, FUNDO - TAM + 1);
+                    break;
+            }
+        }
+        if (pontos1 == 5 || pontos2 == 5) continue;
+
+        if (linha + vertical < TOPO || linha + vertical > FUNDO)
+            vertical = -vertical;
+        linha += vertical;
+
+        /* Verifica se a proxima coluna da bola toca uma raquete. */
+        if (horizontal < 0 && coluna - 1 == ESQUERDA &&
+            linha >= esquerda && linha < esquerda + TAM)
+            horizontal = 1;
+        if (horizontal > 0 && coluna + 1 == DIREITA &&
+            linha >= direita && linha < direita + TAM)
+            horizontal = -1;
+        coluna += horizontal;
+
+        if (coluna == 0 || coluna == COLUNAS - 1) {
+            if (coluna == 0) pontos2++;
+            else pontos1++;
+            linha = LINHAS / 2;
+            coluna = COLUNAS / 2;
+            horizontal = -horizontal;
+        }
+    }
+}
 
 int main(void) {
     setlocale(LC_ALL, "");
-    srand((unsigned int) time(NULL));
-
     init_screen(LINHAS, COLUNAS);
-
-    // Posições iniciais das raquetes na matriz
-    int r1_x = 10;
-    int r2_x = 10;
-
-    // Coordenadas da bola (centro da matriz)
-    int bola_x = LINHAS / 2;
-    int bola_y = COLUNAS / 2;
-
-    // Vetores de velocidade da bola
-    int vx = (rand() % 2 == 0) ? 1 : -1;
-    int vy = (rand() % 2 == 0) ? 1 : -1;
-
-    // Placar
-    int pontos_p1 = 0;
-    int pontos_p2 = 0;
-
-    for (int ciclo = 0; ciclo < 400; ciclo++) {
-        clear_screen();
-
-        // Desenha a borda da quadra
-        xywindow(0, 0, LINHAS - 1, COLUNAS - 1, 2);
-
-        // Renderiza Placar
-        xyprintint(1, 25, "P1: %d", pontos_p1);
-        xyprint(1, 38, "|");
-        xyprintint(1, 45, "P2: %d", pontos_p2);
-
-        // Desenha a rede central pontilhada
-        for (int i = 2; i < LINHAS - 1; i += 2) {
-            xyprint(i, COLUNAS / 2, "|");
-        }
-
-        // Renderiza as Raquetes
-        xyvline(3, r1_x, r1_x + TAM_RAQUETE - 1, "█");
-        xyvline(COLUNAS - 4, r2_x, r2_x + TAM_RAQUETE - 1, "█");
-
-        // Renderiza a Bola na matriz
-        xyprintch(bola_x, bola_y, 'O');
-
-        // Movimentação autônoma das raquetes (Simulação de jogo)
-        if (bola_x > r2_x + 1 && r2_x + TAM_RAQUETE - 1 < LINHAS - 2) {
-            r2_x++;
-        } else if (bola_x < r2_x + 1 && r2_x > 1) {
-            r2_x--;
-        }
-
-        if (bola_x > r1_x + 1 && r1_x + TAM_RAQUETE - 1 < LINHAS - 2) {
-            r1_x++;
-        } else if (bola_x < r1_x + 1 && r1_x > 1) {
-            r1_x--;
-        }
-
-        // Atualização da posição da bola
-        bola_x += vx;
-        bola_y += vy;
-
-        // Colisão com as bordas superior e inferior da matriz
-        if (bola_x <= 1 || bola_x >= LINHAS - 2) {
-            vx = -vx;
-        }
-
-        // Colisão com a Raquete 1 (Esquerda)
-        if (bola_y == 4 && bola_x >= r1_x && bola_x <= r1_x + TAM_RAQUETE - 1) {
-            vy = -vy;
-        }
-
-        // Colisão com a Raquete 2 (Direita)
-        if (bola_y == COLUNAS - 5 && bola_x >= r2_x && bola_x <= r2_x + TAM_RAQUETE - 1) {
-            vy = -vy;
-        }
-
-        // Ponto do Jogador 2 (Bola passou da esquerda)
-        if (bola_y <= 1) {
-            pontos_p2++;
-            bola_x = LINHAS / 2;
-            bola_y = COLUNAS / 2;
-            vy = 1;
-            vx = (rand() % 2 == 0) ? 1 : -1;
-        }
-
-        // Ponto do Jogador 1 (Bola passou da direita)
-        if (bola_y >= COLUNAS - 2) {
-            pontos_p1++;
-            bola_x = LINHAS / 2;
-            bola_y = COLUNAS / 2;
-            vy = -1;
-            vx = (rand() % 2 == 0) ? 1 : -1;
-        }
-
-        usleep(40000); // 40ms por frame (~25 FPS)
+    if (LINES < LINHAS || COLS < COLUNAS) {
+        end_screen();
+        puts("Use um terminal com pelo menos 60 colunas e 20 linhas.");
+        return 1;
     }
-
-    // Tela de encerramento
-    clear_screen();
-    xywindow(0, 0, LINHAS - 1, COLUNAS - 1, 1);
-    xyprint(10, 30, "=== FIM DE JOGO ===");
-
-    char msg_placar[80];
-    snprintf(msg_placar, sizeof(msg_placar), "Placar Final: P1 [%d] x [%d] P2", pontos_p1, pontos_p2);
-    xyprint(12, 24, msg_placar);
-
-    xyprint(15, 23, "Pressione qualquer tecla para sair...");
-    xygetch(15, 60);
-
+    ativar_controles();
+    while (jogar()) {
+        /* Cada chamada inicia as posicoes e o placar do zero. */
+    }
     end_screen();
     return 0;
 }
