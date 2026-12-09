@@ -12,8 +12,8 @@ static void desenhar(int esquerda, int direita, int linha, int coluna,
                      int pontos1, int pontos2) {
     clear_screen();
     xywindow(0, 0, LINHAS - 1, COLUNAS - 1, 2);
-    xyprintint(1, 2, "P1: %d", pontos1);
-    xyprintint(1, 10, "P2: %d", pontos2);
+    xyprintint(1, 2, "Voce: %d", pontos1);
+    xyprintint(1, 10, "CPU: %d", pontos2);
     xyprint(1, 19, "WASD | Setas | R: reiniciar | Q: sair");
     xyvline(ESQUERDA, esquerda, esquerda + TAM - 1, "|");
     xyvline(DIREITA, direita, direita + TAM - 1, "|");
@@ -30,28 +30,30 @@ static int jogar(void) {
     for (;;) {
         desenhar(esquerda, direita, linha, coluna, pontos1, pontos2);
         if (pontos1 == 5 || pontos2 == 5)
-            xyprint(10, 8, pontos1 == 5 ? "P1 venceu! R: nova partida | Q: sair"
-                                        : "P2 venceu! R: nova partida | Q: sair");
+            xyprint(10, 8, pontos1 == 5 ? "Voce venceu! R: nova partida | Q: sair"
+                                        : "CPU venceu! R: nova partida | Q: sair");
         napms(65);
         while ((tecla = ler_tecla()) != ERR) {
             switch (tecla) {
                 case 'q': case 'Q': return 0;
                 case 'r': case 'R': return 1;
-                case 'w': case 'a':
+                case 'w': case 'a': case KEY_UP: case KEY_LEFT:
                     esquerda = mover_raquete(esquerda, -1, TOPO, FUNDO - TAM + 1);
                     break;
-                case 's': case 'd':
+                case 's': case 'd': case KEY_DOWN: case KEY_RIGHT:
                     esquerda = mover_raquete(esquerda, 1, TOPO, FUNDO - TAM + 1);
-                    break;
-                case KEY_UP: case KEY_LEFT:
-                    direita = mover_raquete(direita, -1, TOPO, FUNDO - TAM + 1);
-                    break;
-                case KEY_DOWN: case KEY_RIGHT:
-                    direita = mover_raquete(direita, 1, TOPO, FUNDO - TAM + 1);
                     break;
             }
         }
         if (pontos1 == 5 || pontos2 == 5) continue;
+
+        /* O computador segue a bola a cada duas colunas. */
+        if (horizontal > 0 && coluna % 2 == 0) {
+            if (linha < direita)
+                direita = mover_raquete(direita, -1, TOPO, FUNDO - TAM + 1);
+            else if (linha >= direita + TAM)
+                direita = mover_raquete(direita, 1, TOPO, FUNDO - TAM + 1);
+        }
 
         if (linha + vertical < TOPO || linha + vertical > FUNDO)
             vertical = -vertical;
