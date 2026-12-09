@@ -32,4 +32,9 @@ void xyscanfint(int x, int y, const char* mask, int* number);
 void xyscanfloat(int x, int y, const char* mask, float* number);
 char xygetch(int x, int y);
 
+void ativar_controles(void);
+int ler_tecla(void);
+int mover_raquete(int topo, int passo, int minimo, int maximo);
+
 #endif
+
