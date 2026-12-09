@@ -24,4 +24,21 @@ O projeto final deverá incluir o código-fonte compactado em ZIP. Se a equipe u
 
 ## Status
 
-Em desenvolvimento.
+O primeiro jogador a marcar 5 pontos vence. Use W ou A para subir e S ou D para descer na esquerda. Na direita, cima ou esquerda sobe e baixo ou direita desce. R inicia outra partida e Q sai.
+
+## Como executar no Ubuntu ou WSL com Ubuntu
+
+Abra o terminal na pasta do projeto e execute:
+
+```sh
+sudo apt install build-essential libncurses-dev
+make
+./pong
+```
+
+Use uma janela de pelo menos 60 colunas por 20 linhas.
+
+## Como explicar o jogo
+
+A bibtela desenha a quadra, lê o teclado e limita o movimento das raquetes. Em t04_pong.c, cada volta do laço desenha a posição atual, lê as teclas e avança a bola uma célula em cada eixo. Bater no teto ou no chão inverte a direção vertical. Acertar uma raquete inverte a direção horizontal. Chegar à lateral dá um ponto ao adversário e leva a bola ao centro.
+
