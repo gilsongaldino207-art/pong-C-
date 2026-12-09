@@ -24,7 +24,7 @@ O projeto final deverá incluir o código-fonte compactado em ZIP. Se a equipe u
 
 ## Status
 
-O primeiro jogador a marcar 5 pontos vence. Use W ou A para subir e S ou D para descer na esquerda. Na direita, cima ou esquerda sobe e baixo ou direita desce. R inicia outra partida e Q sai.
+Você controla a raquete esquerda com WASD ou as setas. W, A, cima ou esquerda sobem a raquete. S, D, baixo ou direita descem. O computador controla a raquete direita. Quem marcar 5 pontos vence. R reinicia e Q sai.
 
 ## Como executar no Ubuntu ou WSL com Ubuntu
 
