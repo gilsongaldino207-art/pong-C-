@@ -13,9 +13,8 @@ static void desenhar(int esquerda, int direita, int linha, int coluna,
                      int pontos1, int pontos2) {
     clear_screen();
     xywindow(0, 0, LINHAS - 1, COLUNAS - 1, 2);
-    xyprintint(1, 2, "Voce: %d", pontos1);
-    xyprintint(1, 10, "CPU: %d", pontos2);
-    xyprint(1, 19, "WASD | Setas | R: reiniciar | Q: sair");
+    xyprintint(1, COLUNAS / 4, "%d", pontos1);
+    xyprintint(1, 3 * COLUNAS / 4, "%d", pontos2);
     xyvline(ESQUERDA, esquerda, esquerda + TAM - 1, "|");
     xyvline(DIREITA, direita, direita + TAM - 1, "|");
     xyprintch(linha, coluna, 'O');
