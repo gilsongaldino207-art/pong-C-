@@ -18,6 +18,7 @@
 void init_screen(int x, int y);
 void end_screen(void);
 void clear_screen(void);
+void mostrar_quadro(void);
 void xygoto(int x, int y);
 int xyprint(int x, int y, const char* str);
 void xyprintch(int x, int y, const char ch);
