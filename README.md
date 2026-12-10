@@ -22,9 +22,20 @@ Estender a bibtela com funções para interação e movimentação das raquetes 
 
 O projeto final deverá incluir o código-fonte compactado em ZIP. Se a equipe utilizar IA, deverá incluir também o registro das interações e as instruções para configurar o ambiente de desenvolvimento utilizado.
 
-## Status
+## Como jogar no VS Code (Windows)
 
-Você controla a raquete esquerda com WASD ou as setas. W, A, cima ou esquerda sobem a raquete. S, D, baixo ou direita descem. O computador controla a raquete direita. Quem marcar 5 pontos vence. R reinicia e Q sai.
+Abra a pasta do projeto no VS Code e pressione **Ctrl+F5** (Executar sem Depuração). Se aparecer uma lista, escolha **Jogar Pong**. Na primeira execução, é preciso ter internet para baixar o compilador e a ncurses. Quando a quadra aparecer, clique no terminal para usar o teclado.
+
+## Controles
+
+| Ação | Teclas |
+| --- | --- |
+| Subir a raquete | W, A, ↑ ou ← |
+| Descer a raquete | S, D, ↓ ou → |
+| Reiniciar a partida e zerar o placar | R |
+| Sair do jogo | Q |
+
+Você controla a raquete esquerda e o computador controla a direita. Cada número no topo mostra os pontos daquele lado. Vence quem fizer 5 pontos primeiro.
 
 ## Como executar no Ubuntu ou WSL com Ubuntu
 
