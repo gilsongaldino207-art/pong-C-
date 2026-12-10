@@ -34,6 +34,7 @@ char xygetch(int x, int y);
 
 void ativar_controles(void);
 int ler_tecla(void);
+int passo_da_tecla(int tecla);
 int mover_raquete(int topo, int passo, int minimo, int maximo);
 
 #endif
