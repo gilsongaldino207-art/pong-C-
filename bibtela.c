@@ -281,6 +281,18 @@ void resetar_cor(void) {
     wattrset(my_screen, A_NORMAL);
 }
 
+void xyprint_centralizado(int linha, int largura, const char *str) {
+    int col = (largura - (int)strlen(str)) / 2;
+    if (col < 0) col = 0;
+    xyprint(linha, col, str);
+}
+
+void limpar_entrada(void) {
+    while (wgetch(my_screen) != ERR) {
+        /* Descarta teclas acumuladas antes de trocar de tela. */
+    }
+}
+
 int ler_tecla(void) {
     return wgetch(my_screen);
 }
