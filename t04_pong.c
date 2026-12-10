@@ -5,6 +5,7 @@
 #define TAM 4
 #define ESQUERDA 3
 #define DIREITA (COLUNAS - 4)
+#define PONTOS_PARA_VENCER 5
 #define TOPO 2
 #define FUNDO (LINHAS - 2)
 
@@ -29,30 +30,25 @@ static int jogar(void) {
 
     for (;;) {
         desenhar(esquerda, direita, linha, coluna, pontos1, pontos2);
-        if (pontos1 == 5 || pontos2 == 5)
-            xyprint(10, 8, pontos1 == 5 ? "Voce venceu! R: nova partida | Q: sair"
-                                        : "CPU venceu! R: nova partida | Q: sair");
+        int terminou = pontos1 == PONTOS_PARA_VENCER || pontos2 == PONTOS_PARA_VENCER;
+        if (terminou)
+            xyprint(10, 20, pontos1 > pontos2 ? "Voce venceu!" : "CPU venceu!");
+
         napms(65);
         while ((tecla = ler_tecla()) != ERR) {
-            switch (tecla) {
-                case 'q': case 'Q': return 0;
-                case 'r': case 'R': return 1;
-                case 'w': case 'a': case KEY_UP: case KEY_LEFT:
-                    esquerda = mover_raquete(esquerda, -1, TOPO, FUNDO - TAM + 1);
-                    break;
-                case 's': case 'd': case KEY_DOWN: case KEY_RIGHT:
-                    esquerda = mover_raquete(esquerda, 1, TOPO, FUNDO - TAM + 1);
-                    break;
-            }
+            if (tecla == 'q' || tecla == 'Q') return 0;
+            if (tecla == 'r' || tecla == 'R') return 1;
+            if (!terminou)
+                esquerda = mover_raquete(esquerda, passo_da_tecla(tecla), TOPO, FUNDO - TAM + 1);
         }
-        if (pontos1 == 5 || pontos2 == 5) continue;
+        if (terminou) continue;
 
-        /* O computador segue a bola a cada duas colunas. */
+        /* A CPU tenta acompanhar a bola a cada duas colunas. */
         if (horizontal > 0 && coluna % 2 == 0) {
-            if (linha < direita)
-                direita = mover_raquete(direita, -1, TOPO, FUNDO - TAM + 1);
-            else if (linha >= direita + TAM)
-                direita = mover_raquete(direita, 1, TOPO, FUNDO - TAM + 1);
+            int passo = 0;
+            if (linha < direita) passo = -1;
+            if (linha >= direita + TAM) passo = 1;
+            direita = mover_raquete(direita, passo, TOPO, FUNDO - TAM + 1);
         }
 
         if (linha + vertical < TOPO || linha + vertical > FUNDO)
@@ -60,12 +56,12 @@ static int jogar(void) {
         linha += vertical;
 
         /* Verifica se a proxima coluna da bola toca uma raquete. */
-        if (horizontal < 0 && coluna - 1 == ESQUERDA &&
-            linha >= esquerda && linha < esquerda + TAM)
-            horizontal = 1;
-        if (horizontal > 0 && coluna + 1 == DIREITA &&
-            linha >= direita && linha < direita + TAM)
-            horizontal = -1;
+        int proxima_coluna = coluna + horizontal;
+        int topo_raquete = horizontal < 0 ? esquerda : direita;
+        int coluna_raquete = horizontal < 0 ? ESQUERDA : DIREITA;
+        if (proxima_coluna == coluna_raquete &&
+            linha >= topo_raquete && linha < topo_raquete + TAM)
+            horizontal = -horizontal;
         coluna += horizontal;
 
         if (coluna == 0 || coluna == COLUNAS - 1) {
