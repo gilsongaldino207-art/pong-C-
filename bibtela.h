@@ -33,7 +33,21 @@ void xyscanfint(int x, int y, const char* mask, int* number);
 void xyscanfloat(int x, int y, const char* mask, float* number);
 char xygetch(int x, int y);
 
+/*
+* Color pairs
+*/
+#define COR_PADRAO   0
+#define COR_CIANO    1
+#define COR_VERMELHO 2
+#define COR_AMARELO  3
+#define COR_VERDE    4
+#define COR_AZUL     5
+#define COR_MAGENTA  6
+
 void ativar_controles(void);
+void ativar_cores(void);
+void definir_cor(int cor);
+void resetar_cor(void);
 int ler_tecla(void);
 int passo_da_tecla(int tecla);
 int mover_raquete(int topo, int passo, int minimo, int maximo);
