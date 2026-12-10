@@ -24,7 +24,7 @@ O projeto final deverá incluir o código-fonte compactado em ZIP. Se a equipe u
 
 ## Como jogar no VS Code (Windows)
 
-Abra a pasta do projeto no VS Code e pressione **Ctrl+F5** (Executar sem Depuração). Se aparecer uma lista, escolha **Jogar Pong**. Na primeira execução, é preciso ter internet para baixar o compilador e a ncurses. Quando a quadra aparecer, clique no terminal para usar o teclado.
+Abra a pasta do projeto no VS Code e pressione **Ctrl+F5** (Executar sem Depuração). Se aparecer uma lista, escolha **Jogar Pong**. O botão usa o Cygwin instalado em `%LOCALAPPDATA%\Pong-Cygwin`, com os pacotes `gcc-core`, `make` e `libncurses-devel`. Quando a quadra aparecer, clique no terminal para usar o teclado.
 
 ## Controles
 
