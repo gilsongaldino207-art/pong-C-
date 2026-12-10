@@ -12,12 +12,22 @@
 static void desenhar(int esquerda, int direita, int linha, int coluna,
                      int pontos1, int pontos2) {
     clear_screen();
+
+    definir_cor(COR_PADRAO);
     xywindow(0, 0, LINHAS - 1, COLUNAS - 1, 2);
+
+    definir_cor(COR_CIANO);
     xyprintint(1, COLUNAS / 4, "%d", pontos1);
-    xyprintint(1, 3 * COLUNAS / 4, "%d", pontos2);
     xyvline(ESQUERDA, esquerda, esquerda + TAM - 1, "|");
+
+    definir_cor(COR_VERMELHO);
+    xyprintint(1, 3 * COLUNAS / 4, "%d", pontos2);
     xyvline(DIREITA, direita, direita + TAM - 1, "|");
+
+    definir_cor(COR_AMARELO);
     xyprintch(linha, coluna, 'O');
+
+    resetar_cor();
 }
 
 /* Retorna 1 para jogar novamente ou 0 para sair. */
@@ -30,8 +40,11 @@ static int jogar(void) {
     for (;;) {
         desenhar(esquerda, direita, linha, coluna, pontos1, pontos2);
         int terminou = pontos1 == PONTOS_PARA_VENCER || pontos2 == PONTOS_PARA_VENCER;
-        if (terminou)
+        if (terminou) {
+            definir_cor(pontos1 > pontos2 ? COR_VERDE : COR_VERMELHO);
             xyprint(10, 20, pontos1 > pontos2 ? "Voce venceu!" : "CPU venceu!");
+            resetar_cor();
+        }
 
         mostrar_quadro();
         napms(65);
@@ -83,6 +96,7 @@ int main(void) {
         return 1;
     }
     ativar_controles();
+    ativar_cores();
     while (jogar()) {
         /* Cada chamada inicia as posicoes e o placar do zero. */
     }
