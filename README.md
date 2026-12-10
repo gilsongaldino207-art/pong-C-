@@ -16,7 +16,7 @@ Estender a bibtela com funções para interação e movimentação das raquetes 
 ## Equipe
 
 - Gilson Galdino da Silva Filho
-- Pedro Vinicios
+- Pedro Vinicius Dias Almeida
 
 ## Entregáveis
 
