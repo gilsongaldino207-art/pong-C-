@@ -6,6 +6,7 @@
 /*
 * Global variables
 */
+static int desenho_em_lote;
 WINDOW *my_screen;   // main global screen
 
 /**
@@ -16,11 +17,12 @@ WINDOW *my_screen;   // main global screen
  * 
  */
 void init_screen(int x, int y) {
+    desenho_em_lote = 0;
     initscr();
     my_screen = newwin(x, y, 0, 0);
     cbreak();
     echo();
-    wrefresh(my_screen);
+    if (!desenho_em_lote) wrefresh(my_screen);
 }
 
 
@@ -38,7 +40,7 @@ void end_screen(void) {
  * 
  */
 void clear_screen(void) {
-    wclear(my_screen);
+    werase(my_screen);
 }
 
 
@@ -51,7 +53,7 @@ void clear_screen(void) {
  */
 void xygoto(int x, int y) {
     wmove(my_screen, x, y);
-    wrefresh(my_screen);
+    if (!desenho_em_lote) wrefresh(my_screen);
 }
 
 
@@ -66,7 +68,7 @@ void xygoto(int x, int y) {
  */
 int xyprint(int x, int y, const char* str) {
     mvwprintw(my_screen, x, y, "%s", str);
-    wrefresh(my_screen);
+    if (!desenho_em_lote) wrefresh(my_screen);
     return strlen(str);
 }
 
@@ -80,7 +82,7 @@ int xyprint(int x, int y, const char* str) {
  */
 void xyprintch(int x, int y, const char ch) {
     mvwaddch(my_screen, x, y, ch);
-    wrefresh(my_screen);
+    if (!desenho_em_lote) wrefresh(my_screen);
 }
 
 
@@ -95,7 +97,7 @@ void xyprintch(int x, int y, const char ch) {
  */
 void xyprintint(int x, int y, const char* mask, const int num) {
     mvwprintw(my_screen, x, y, mask, num);
-    wrefresh(my_screen);
+    if (!desenho_em_lote) wrefresh(my_screen);
 }
 
 
@@ -110,7 +112,7 @@ void xyprintint(int x, int y, const char* mask, const int num) {
  */
 void xyprintfloat(int x, int y, const char* mask, const float num) {
     mvwprintw(my_screen, x, y, mask, num);
-    wrefresh(my_screen);
+    if (!desenho_em_lote) wrefresh(my_screen);
 }
 
 /**
@@ -239,10 +241,11 @@ void xywindow(int x1, int y1, int x2, int y2, int border) {
     xyvline(y1, x1+1, x2-1, b[z+5]);
     xyvline(y2, x1+1, x2-1, b[z+5]);
 
-    wrefresh(my_screen);
+    if (!desenho_em_lote) wrefresh(my_screen);
 }
 
 void ativar_controles(void) {
+    desenho_em_lote = 1;
     noecho();
     curs_set(0);
     keypad(my_screen, TRUE);
@@ -267,4 +270,8 @@ int passo_da_tecla(int tecla) {
         case 's': case 'd': case KEY_DOWN: case KEY_RIGHT: return 1;
         default: return 0;
     }
+}
+
+void mostrar_quadro(void) {
+    wrefresh(my_screen);
 }
