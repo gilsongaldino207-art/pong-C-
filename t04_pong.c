@@ -33,6 +33,7 @@ static int jogar(void) {
         if (terminou)
             xyprint(10, 20, pontos1 > pontos2 ? "Voce venceu!" : "CPU venceu!");
 
+        mostrar_quadro();
         napms(65);
         while ((tecla = ler_tecla()) != ERR) {
             if (tecla == 'q' || tecla == 'Q') return 0;
