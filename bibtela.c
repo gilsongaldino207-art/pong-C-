@@ -7,6 +7,7 @@
 * Global variables
 */
 static int desenho_em_lote;
+static int cores_ativas = 0;
 WINDOW *my_screen;   // main global screen
 
 /**
@@ -250,6 +251,34 @@ void ativar_controles(void) {
     curs_set(0);
     keypad(my_screen, TRUE);
     nodelay(my_screen, TRUE);
+}
+
+void ativar_cores(void) {
+    if (has_colors()) {
+        start_color();
+        use_default_colors();
+        init_pair(COR_CIANO,    COLOR_CYAN,    -1);
+        init_pair(COR_VERMELHO, COLOR_RED,     -1);
+        init_pair(COR_AMARELO,  COLOR_YELLOW,  -1);
+        init_pair(COR_VERDE,    COLOR_GREEN,   -1);
+        init_pair(COR_AZUL,     COLOR_BLUE,    -1);
+        init_pair(COR_MAGENTA,  COLOR_MAGENTA, -1);
+        cores_ativas = 1;
+    }
+}
+
+void definir_cor(int cor) {
+    if (!cores_ativas) return;
+    if (cor == COR_PADRAO) {
+        wattrset(my_screen, A_NORMAL);
+    } else {
+        wattrset(my_screen, COLOR_PAIR(cor));
+    }
+}
+
+void resetar_cor(void) {
+    if (!cores_ativas) return;
+    wattrset(my_screen, A_NORMAL);
 }
 
 int ler_tecla(void) {
