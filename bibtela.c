@@ -260,3 +260,11 @@ int mover_raquete(int topo, int passo, int minimo, int maximo) {
     if (topo > maximo) return maximo;
     return topo;
 }
+
+int passo_da_tecla(int tecla) {
+    switch (tecla) {
+        case 'w': case 'a': case KEY_UP:   case KEY_LEFT:  return -1;
+        case 's': case 'd': case KEY_DOWN: case KEY_RIGHT: return 1;
+        default: return 0;
+    }
+}
