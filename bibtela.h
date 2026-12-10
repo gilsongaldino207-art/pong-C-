@@ -48,6 +48,8 @@ void ativar_controles(void);
 void ativar_cores(void);
 void definir_cor(int cor);
 void resetar_cor(void);
+void xyprint_centralizado(int linha, int largura, const char *str);
+void limpar_entrada(void);
 int ler_tecla(void);
 int passo_da_tecla(int tecla);
 int mover_raquete(int topo, int passo, int minimo, int maximo);
