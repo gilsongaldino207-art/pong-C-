@@ -307,8 +307,24 @@ int mover_raquete(int topo, int passo, int minimo, int maximo) {
 
 int passo_da_tecla(int tecla) {
     switch (tecla) {
-        case 'w': case 'a': case KEY_UP:   case KEY_LEFT:  return -1;
-        case 's': case 'd': case KEY_DOWN: case KEY_RIGHT: return 1;
+        case 'w': case 'W': case 'a': case 'A': case KEY_UP:   case KEY_LEFT:  return -1;
+        case 's': case 'S': case 'd': case 'D': case KEY_DOWN: case KEY_RIGHT: return 1;
+        default: return 0;
+    }
+}
+
+int passo_jogador1(int tecla) {
+    switch (tecla) {
+        case 'w': case 'W': return -1;
+        case 's': case 'S': return 1;
+        default: return 0;
+    }
+}
+
+int passo_jogador2(int tecla) {
+    switch (tecla) {
+        case KEY_UP:   return -1;
+        case KEY_DOWN: return 1;
         default: return 0;
     }
 }
