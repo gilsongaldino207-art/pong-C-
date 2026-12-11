@@ -52,6 +52,8 @@ void xyprint_centralizado(int linha, int largura, const char *str);
 void limpar_entrada(void);
 int ler_tecla(void);
 int passo_da_tecla(int tecla);
+int passo_jogador1(int tecla);
+int passo_jogador2(int tecla);
 int mover_raquete(int topo, int passo, int minimo, int maximo);
 
 #endif
