@@ -27,6 +27,7 @@ void xyprintfloat(int x, int y, const char* mask, const float num);
 
 void xyhline(int x, int y1, int y2, const char *ch);
 void xyvline(int y, int x1, int x2, const char *ch);
+void xyvline_tracejada(int y, int x1, int x2, const char *ch);
 void xywindow(int x1, int y1, int x2, int y2, int border);
 void xyscanfstr(int x, int y, const char* mask, char* str);
 void xyscanfint(int x, int y, const char* mask, int* number);
