@@ -21,17 +21,21 @@
 #define DIF_DIFICIL 3
 
 static void desenhar(int esquerda, int direita, int linha, int coluna,
-                     int pontos1, int pontos2) {
+                     int pontos1, int pontos2, int modo) {
     clear_screen();
 
     definir_cor(COR_PADRAO);
     xywindow(0, 0, LINHAS - 1, COLUNAS - 1, 2);
+    xyvline_tracejada(COLUNAS / 2, TOPO, FUNDO, ":");
+    xyprint_centralizado(LINHAS - 1, COLUNAS, " [R] Reiniciar  [M] Menu  [Q] Sair ");
 
     definir_cor(COR_CIANO);
+    xyprint(1, COLUNAS / 4 - 4, "P1:");
     xyprintint(1, COLUNAS / 4, "%d", pontos1);
     xyvline(ESQUERDA, esquerda, esquerda + TAM - 1, "|");
 
     definir_cor(COR_VERMELHO);
+    xyprint(1, 3 * COLUNAS / 4 - 5, modo == MODO_2J ? "P2: " : "CPU:");
     xyprintint(1, 3 * COLUNAS / 4, "%d", pontos2);
     xyvline(DIREITA, direita, direita + TAM - 1, "|");
 
@@ -213,7 +217,7 @@ static int jogar(int modo, int dificuldade) {
 
     limpar_entrada();
     for (;;) {
-        desenhar(esquerda, direita, linha, coluna, pontos1, pontos2);
+        desenhar(esquerda, direita, linha, coluna, pontos1, pontos2, modo);
         int terminou = pontos1 == PONTOS_PARA_VENCER || pontos2 == PONTOS_PARA_VENCER;
         if (terminou) {
             if (modo == MODO_2J) {
