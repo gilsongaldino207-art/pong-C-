@@ -201,6 +201,11 @@ void xyvline(int y, int x1, int x2, const char *ch) {
         xyprint(x, y, ch);
 }
 
+void xyvline_tracejada(int y, int x1, int x2, const char *ch) {
+    for (int x = x1; x <= x2; x += 2)
+        xyprint(x, y, ch);
+}
+
 /**
  * End screen created by ini_screen function.
  * 
